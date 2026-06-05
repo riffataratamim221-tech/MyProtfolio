@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riffat Ara Tamim — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --accent: #c8a96e;
+    --accent2: #7c6fcd;
+    --text: #e8e4dc;
+    --text-muted: #7a7a8c;
+    --border: rgba(200,169,110,0.18);
+    --glow: rgba(200,169,110,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 9000;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 4rem;
+    backdrop-filter: blur(16px);
+    background: rgba(10,10,15,0.7);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -120px; top: 50%;
+    transform: translateY(-50%);
+    width: 560px; height: 560px;
+    background: radial-gradient(circle, rgba(124,111,205,0.18) 0%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-text { z-index: 1; }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.4rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.8rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 0.4rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.35s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+    display: block;
+  }
+  .hero-tagline {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 420px;
+    line-height: 1.75;
+    margin: 1.6rem 0 2.4rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.5s forwards;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.65s forwards;
+  }
+  .btn {
+    padding: 0.8rem 2rem;
+    border-radius: 2px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border: 1px solid var(--accent);
+  }
+  .btn-primary:hover { background: transparent; color: var(--accent); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Hero visual side */
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+    opacity: 0;
+    animation: fadeIn 1s 0.4s forwards;
+  }
+  .hero-badge {
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    animation: spin 22s linear infinite;
+  }
+  .hero-badge::before {
+    content: '';
+    position: absolute; inset: 16px;
+    border-radius: 50%;
+    border: 1px dashed rgba(200,169,110,0.25);
+  }
+  .hero-badge-inner {
+    animation: spin 22s linear infinite reverse;
+    width: 210px; height: 210px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.3rem;
+  }
+  .hero-badge-inner .initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .hero-badge-inner .role-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .orbit-dot {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    top: -5px; left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 14px var(--accent);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* SECTION BASE */
+  section { padding: 7rem 4rem; }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 3.5rem;
+  }
+  .section-title span { color: var(--accent); font-style: italic; }
+
+  /* ABOUT */
+  .about { background: var(--surface); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #b8b4ae;
+    margin-bottom: 1.2rem;
+  }
+  .cert-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cert-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .cert-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+  .cert-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .cert-detail {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .cert-badge {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.3rem 0.9rem;
+    background: rgba(200,169,110,0.12);
+    border: 1px solid rgba(200,169,110,0.3);
+    border-radius: 2px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+  }
+  .skill-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.4rem 1.6rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-item::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    height: 2px;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
+  .skill-item:hover::after { width: 100%; }
+  .skill-item:hover { border-color: rgba(200,169,110,0.4); transform: translateY(-3px); }
+  .skill-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.7rem;
+  }
+  .skill-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+  .skill-type {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* ACHIEVEMENTS */
+  .achievements { background: var(--surface); }
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .achievement-card {
+    aspect-ratio: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.8rem;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .achievement-card:hover {
+    border-color: rgba(200,169,110,0.5);
+    background: var(--bg);
+    transform: scale(1.02);
+    box-shadow: 0 0 30px rgba(200,169,110,0.1);
+  }
+  .achievement-card .plus-icon {
+    font-size: 2.5rem;
+    color: var(--border);
+    line-height: 1;
+  }
+  .achievement-card .add-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  /* Image upload state */
+  .achievement-card input[type=file] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer;
+  }
+  .achievement-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    position: absolute; inset: 0;
+    border-radius: 3px;
+  }
+  .achievement-card .img-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    padding: 2rem 0.8rem 0.7rem;
+    font-size: 0.72rem;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.08em;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .achievement-card:hover .img-label { opacity: 1; }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s;
+    group: true;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4), 0 0 40px rgba(200,169,110,0.06);
+    border-color: rgba(200,169,110,0.3);
+  }
+  .project-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    opacity: 0.7;
+  }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    padding: 0.25rem 0.75rem;
+    background: rgba(124,111,205,0.12);
+    border: 1px solid rgba(124,111,205,0.25);
+    border-radius: 2px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9d94e0;
+  }
+
+  /* CONTACT */
+  .contact { background: var(--surface); text-align: center; }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-inner p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+  .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.85rem 1.8rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.25s;
+  }
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(200,169,110,0.06);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; }
+    .hero-visual { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .achievements-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">R.A.Tamim</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Awards</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="hero-eyebrow">CSE Student · Developer</p>
+    <h1 class="hero-name">
+      Riffat Ara
+      <em>Tamim</em>
+    </h1>
+    <p class="hero-tagline">
+      Frontend developer & problem solver studying Computer Science at Varandra University. Passionate about building elegant web experiences and efficient algorithms.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-badge">
+      <div class="orbit-dot"></div>
+      <div class="hero-badge-inner">
+        <span class="initials">RAT</span>
+        <span class="role-tag">Developer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">01 — About</div>
+  <h2 class="section-title">Who I <span>Am</span></h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I'm Riffat Ara Tamim, a Computer Science & Engineering student at Varandra University with a passion for creating meaningful digital experiences. My journey spans frontend development, app development, and competitive programming.
+      </p>
+      <p>
+        I love turning complex problems into clean, intuitive solutions — whether that's crafting pixel-perfect interfaces or optimizing algorithms in C++. I'm driven by curiosity and a commitment to continuous growth in tech.
+      </p>
+      <p>
+        Currently focused on deepening my expertise in data structures, algorithms, and modern web technologies while building real-world projects that make an impact.
+      </p>
+    </div>
+    <div class="reveal">
+      <div class="cert-card">
+        <div class="cert-title">🏅 Certification</div>
+        <div class="cert-name">Basic Web Development</div>
+        <div class="cert-detail">
+          Conducted by the Institute of ICT, Rajshahi University of Engineering & Technology (RUET) under the EDGE Project of Bangladesh Computer Council, ICT Division.
+          <br><br>
+          <strong style="color:var(--text)">Duration:</strong> Mar 2024 – Jun 2024 &nbsp;|&nbsp; 60 Hours
+        </div>
+        <span class="cert-badge">✓ Verified · Dec 2024</span>
+        <div style="margin-top:0.8rem; font-family:'Space Mono',monospace; font-size:0.6rem; color:var(--text-muted); letter-spacing:0.08em;">
+          Serial No: EDGE-DSTS-120-1372-00019
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">02 — Skills</div>
+  <h2 class="section-title">Technical <span>Expertise</span></h2>
+  <div class="skills-grid">
+    <div class="skill-item reveal">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">HTML & CSS</div>
+      <div class="skill-type">Frontend</div>
+    </div>
+    <div class="skill-item reveal">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-type">Frontend</div>
+    </div>
+    <div class="skill-item reveal">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">App Development</div>
+      <div class="skill-type">Mobile</div>
+    </div>
+    <div class="skill-item reveal">
+      <div class="skill-icon">🔷</div>
+      <div class="skill-name">C++</div>
+      <div class="skill-type">Systems / Competitive</div>
+    </div>
+    <div class="skill-item reveal">
+      <div class="skill-icon">🔵</div>
+      <div class="skill-name">C Programming</div>
+      <div class="skill-type">Systems</div>
+    </div>
+    <div class="skill-item reveal">
+      <div class="skill-icon">☕</div>
+      <div class="skill-name">Java</div>
+      <div class="skill-type">OOP</div>
+    </div>
+    <div class="skill-item reveal">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">SQL</div>
+      <div class="skill-type">Database</div>
+    </div>
+    <div class="skill-item reveal">
+      <div class="skill-icon">🧩</div>
+      <div class="skill-name">Data Structures & Algorithms</div>
+      <div class="skill-type">CS Fundamentals</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="achievements" id="achievements">
+  <div class="section-label">03 — Achievements</div>
+  <h2 class="section-title">My <span>Gallery</span></h2>
+  <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:2rem; font-family:'Space Mono',monospace; letter-spacing:0.08em;">
+    Click any card to upload your achievement image
+  </p>
+  <div class="achievements-grid" id="achievementGrid">
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">04 — Projects</div>
+  <h2 class="section-title">Featured <span>Work</span></h2>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-number">01 / Project</div>
+      <div class="project-title">E-Learning Platform</div>
+      <div class="project-desc">
+        A comprehensive online learning platform designed to make education accessible and engaging. Features course management, progress tracking, and an intuitive user interface built with modern web technologies.
+      </div>
+      <div class="project-tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Web Dev</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-number">02 / Project</div>
+      <div class="project-title">Tic-Tac-Toe Game</div>
+      <div class="project-desc">
+        An interactive Tic-Tac-Toe game with a clean UI and smooth gameplay. Features two-player mode, win detection, and responsive design. Demonstrates DOM manipulation and game logic implementation.
+      </div>
+      <div class="project-tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">Game Dev</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label" style="text-align:center">05 — Contact</div>
+  <h2 class="section-title" style="text-align:center">Let's <span>Connect</span></h2>
+  <div class="contact-inner">
+    <p>
+      I'm currently open to internships, collaborative projects, and learning opportunities. Whether you have a project in mind or just want to talk tech — my inbox is open.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:riffataratamim221@gmail.com" class="contact-link">✉ Email Me</a>
+      <a href=" https://www.linkedin.com/in/riffat-ara-tamim-9b0168406?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="contact-link">💼 LinkedIn</a>
+      <a href="https://github.com/riffataratamim221-tech" class="contact-link">🐱 GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2024 Riffat Ara Tamim</span>
+  <span>CSE · Varandra University · Bangladesh</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => obs.observe(el));
+
+  // Achievement grid – 3x3 image upload
+  const grid = document.getElementById('achievementGrid');
+  const labels = [
+    'Web Dev Cert', 'Hackathon', 'Academic Award',
+    'Project Showcase', 'Workshop', 'Competition',
+    'Recognition', 'Achievement', 'Milestone'
+  ];
+  for (let i = 0; i < 9; i++) {
+    const card = document.createElement('div');
+    card.className = 'achievement-card reveal';
+    card.innerHTML = `
+      <span class="plus-icon">＋</span>
+      <span class="add-text">${labels[i]}</span>
+      <input type="file" accept="image/*" title="Upload image">
+      <div class="img-label">${labels[i]}</div>
+    `;
+    const input = card.querySelector('input');
+    input.addEventListener('change', function() {
+      const file = this.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      // remove placeholder
+      card.querySelector('.plus-icon').style.display = 'none';
+      card.querySelector('.add-text').style.display = 'none';
+      let img = card.querySelector('img');
+      if (!img) { img = document.createElement('img'); card.appendChild(img); }
+      img.src = url;
+      // re-append input and label on top
+      card.appendChild(input);
+      card.appendChild(card.querySelector('.img-label'));
+    });
+    grid.appendChild(card);
+    obs.observe(card);
+  }
+
+  // Stagger skill reveals
+  document.querySelectorAll('.skill-item').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.07) + 's';
+  });
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id], .hero[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
